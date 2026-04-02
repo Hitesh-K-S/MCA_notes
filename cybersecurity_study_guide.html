@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybersecurity Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2236;
+    --border: #1e2d45;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --danger: #ef4444;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'Sora', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(135deg, #0a0e1a 0%, #0d1b2e 50%, #0a1628 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 56px 32px 48px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(0,212,255,0.12), transparent);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0.85;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 6vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    background: linear-gradient(120deg, #fff 30%, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .badge-row {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 24px;
+  }
+  .badge {
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.25);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,14,26,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 14px 16px;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* LAYOUT */
+  .container { max-width: 900px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  /* SECTION HEADING */
+  .section-header {
+    display: flex; align-items: center; gap: 16px;
+    margin: 56px 0 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.2);
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .section-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.3px;
+  }
+
+  /* TOPIC CARD */
+  .topic {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .topic-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    cursor: pointer;
+    transition: background 0.2s;
+    user-select: none;
+  }
+  .topic-header:hover { background: var(--surface2); }
+  .topic-title-group { display: flex; align-items: center; gap: 14px; }
+  .topic-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    min-width: 36px;
+  }
+  .topic-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .topic-header h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .chevron {
+    color: var(--muted);
+    font-size: 18px;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .topic.open .chevron { transform: rotate(180deg); }
+  .topic-body {
+    display: none;
+    padding: 0 24px 28px;
+    border-top: 1px solid var(--border);
+  }
+  .topic.open .topic-body { display: block; }
+
+  /* CONTENT ELEMENTS */
+  .def-box {
+    background: rgba(0,212,255,0.06);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 20px 0;
+    font-size: 14px;
+    color: #cbd5e1;
+  }
+  .def-box strong { color: var(--accent); }
+
+  h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 22px 0 10px;
+    font-family: var(--mono);
+  }
+
+  p { color: #94a3b8; font-size: 14px; margin: 8px 0; line-height: 1.8; }
+
+  ul, ol { padding-left: 20px; margin: 8px 0; }
+  li { color: #94a3b8; font-size: 14px; margin: 5px 0; line-height: 1.7; }
+  li strong { color: #e2e8f0; }
+
+  /* TABLE */
+  .tbl-wrap { overflow-x: auto; margin: 14px 0; border-radius: 8px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead tr { background: var(--surface2); }
+  th {
+    padding: 10px 14px;
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  td {
+    padding: 10px 14px;
+    color: #94a3b8;
+    border-bottom: 1px solid rgba(30,45,69,0.5);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  td strong { color: #e2e8f0; }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: rgba(255,255,255,0.02); }
+
+  /* TIP BOX */
+  .tip {
+    background: rgba(245,158,11,0.08);
+    border: 1px solid rgba(245,158,11,0.25);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 18px 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .tip-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .tip-text { font-size: 13px; color: #fcd34d; line-height: 1.7; }
+  .tip-text strong { color: #fbbf24; }
+
+  /* FORMULA */
+  .formula {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent3);
+    margin: 12px 0;
+    letter-spacing: 0.5px;
+  }
+
+  /* THREAT PILL */
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .pill {
+    font-size: 12px;
+    font-family: var(--mono);
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .pill.red   { color: #fca5a5; border-color: rgba(239,68,68,0.4);   background: rgba(239,68,68,0.08); }
+  .pill.blue  { color: #93c5fd; border-color: rgba(59,130,246,0.4);  background: rgba(59,130,246,0.08); }
+  .pill.green { color: #6ee7b7; border-color: rgba(16,185,129,0.4);  background: rgba(16,185,129,0.08); }
+  .pill.amber { color: #fcd34d; border-color: rgba(245,158,11,0.4);  background: rgba(245,158,11,0.08); }
+
+  /* QUICK REF */
+  .ref-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .ref-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .ref-card .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .ref-card .val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  /* STEPS */
+  .steps { margin: 10px 0; }
+  .step {
+    display: flex; gap: 14px; margin: 8px 0; align-items: flex-start;
+  }
+  .step-num {
+    background: rgba(0,212,255,0.15);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-text { font-size: 14px; color: #94a3b8; line-height: 1.7; }
+  .step-text strong { color: #e2e8f0; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    letter-spacing: 1px;
+  }
+
+  /* COLORS FOR ICONS */
+  .ic-cyan   { background: rgba(0,212,255,0.12);  }
+  .ic-purple { background: rgba(124,58,237,0.12); }
+  .ic-green  { background: rgba(16,185,129,0.12); }
+  .ic-amber  { background: rgba(245,158,11,0.12); }
+  .ic-red    { background: rgba(239,68,68,0.12);  }
+  .ic-blue   { background: rgba(59,130,246,0.12); }
+
+  @media(max-width:600px) {
+    .hero { padding: 40px 20px 36px; }
+    .container { padding: 24px 14px 60px; }
+    .topic-body { padding: 0 16px 22px; }
+    .topic-header { padding: 16px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Study Guide · Full Course</div>
+  <h1>Cybersecurity<br>Essentials</h1>
+  <p>A comprehensive, detailed study guide covering all topics across both course sections.</p>
+  <div class="badge-row">
+    <span class="badge">Section 1 · Cyber Security</span>
+    <span class="badge">Section 2 · Info Security</span>
+    <span class="badge">11 Topics</span>
+    <span class="badge">Exam Tips Included</span>
+  </div>
+</div>
+
+<!-- STICKY NAV -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('s1', this)">1 · Cyber Security Essentials</button>
+  <button class="nav-btn" onclick="showSection('s2', this)">2 · Information Security</button>
+  <button class="nav-btn" onclick="showSection('ref', this)">Quick Reference</button>
+</nav>
+
+<div class="container">
+
+<!-- ============================== SECTION 1 ============================== -->
+<div id="s1">
+  <div class="section-header">
+    <span class="section-num">SECTION 1</span>
+    <h2>Cyber Security Essentials</h2>
+  </div>
+
+  <!-- 1.1 IA Fundamentals header -->
+  <div class="section-header" style="margin-top:16px">
+    <span class="section-num">1.1</span>
+    <h2 style="font-size:17px;color:#94a3b8">Information Assurance Fundamentals</h2>
+  </div>
+
+  <!-- 1.1.1 Basic Cryptography -->
+  <div class="topic open">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-title-group">
+        <span class="topic-num">1.1.1</span>
+        <div class="topic-icon ic-cyan">🔐</div>
+        <h3>Basic Cryptography</h3>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="def-box"><strong>Definition:</strong> Cryptography is the science of securing information by transforming readable data into an unreadable format using mathematical algorithms and keys, so that only authorized parties can understand it. The word comes from the Greek <em>kryptós</em> (hidden) and <em>gráphein</em> (to write).</div>
+
+      <h4>Core Terminology</h4>
+      <ul>
+        <li><strong>Plaintext</strong> – The original, human-readable data before any encryption is applied.</li>
+        <li><strong>Ciphertext</strong> – The scrambled, unreadable output produced after encryption. Without the correct key, ciphertext appears as random noise.</li>
+        <li><strong>Encryption</strong> – The process of converting plaintext into ciphertext using an algorithm and a key.</li>
+        <li><strong>Decryption</strong> – The reverse process: converting ciphertext back into readable plaintext using the correct key.</li>
+        <li><strong>Key</strong> – A secret piece of data (a number or string) that controls how the encryption algorithm transforms the data. The security of modern cryptography relies on keeping the key secret, not the algorithm itself (Kerckhoffs's Principle).</li>
+        <li><strong>Cipher / Algorithm</strong> – The mathematical method or recipe used to encrypt and decrypt data (e.g., AES, RSA).</li>
+      </ul>
+
+      <h4>Goals of Cryptography</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Goal</th><th>What It Ensures</th><th>How Achieved</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Confidentiality</strong></td><td>Only authorized parties can read the data</td><td>Symmetric / Asymmetric encryption</td></tr>
+          <tr><td><strong>Integrity</strong></td><td>Data has not been altered in transit or storage</td><td>Hash functions, MACs, digital signatures</td></tr>
+          <tr><td><strong>Authentication</strong></td><td>Confirms the true identity of a sender or system</td><td>Digital certificates, digital signatures</td></tr>
+          <tr><td><strong>Non-repudiation</strong></td><td>Sender cannot later deny sending a message</td><td>Digital signatures using private keys</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>Three Families of Cryptographic Algorithms</h4>
+      <ul>
+        <li><strong>Symmetric Encryption</strong> – One shared key encrypts and decrypts. Fast, but the key must be securely exchanged beforehand.</li>
+        <li><strong>Asymmetric (Public Key) Encryption</strong> – A mathematically linked key pair: a public key (shared freely) and a private key (kept secret). Solves the key distribution problem.</li>
+        <li><strong>Hash Functions</strong> – A one-way mathematical function that converts any input into a fixed-length "digest" (e.g., SHA-256 always produces 256 bits). Even a tiny change in input produces a completely different hash — this property is called the <em>avalanche effect</em>. Hashes cannot be reversed, only compared.</li>
+      </ul>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span class="tip-text"><strong>Exam Tip:</strong> Hash functions are NOT encryption — they are one-way and produce no key. They are used to verify data integrity (e.g., checking a downloaded file hasn't been tampered with), not to hide data for later recovery.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.1.2 Symmetric Encryption -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-title-group">
+        <span class="topic-num">1.1.2</span>
+        <div class="topic-icon ic-green">🔑</div>
+        <h3>Symmetric Encryption</h3>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="def-box"><strong>Definition:</strong> Symmetric encryption uses the <strong>same secret key</strong> for both encryption and decryption. Both the sender and the recipient must possess this shared key. Because only one key is involved, symmetric encryption is extremely fast and is the preferred method for encrypting large amounts of data.</div>
+
+      <h4>How It Works</h4>
+      <div class="formula">Plaintext + Secret Key → [ Encryption Algorithm ] → Ciphertext<br>Ciphertext + Secret Key → [ Decryption Algorithm ] → Plaintext</div>
+      <p>The algorithm transforms the plaintext by performing complex mathematical operations guided by the key. Without the exact key, the ciphertext is computationally infeasible to reverse.</p>
+
+      <h4>Common Symmetric Algorithms</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Algorithm</th><th>Key Size</th><th>Status</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>DES</strong></td><td>56-bit</td><td>❌ Obsolete</td><td>Broken by brute force in 1998. Never use.</td></tr>
+          <tr><td><strong>3DES (Triple DES)</strong></td><td>112 or 168-bit</td><td>⚠️ Legacy</td><td>Applies DES three times. Slow, deprecated by NIST in 2023.</td></tr>
+          <tr><td><strong>AES</strong></td><td>128/192/256-bit</td><td>✅ Current Standard</td><td>Fast, secure, adopted worldwide. Used in WPA2, TLS, disk encryption.</td></tr>
+          <tr><td><strong>RC4</strong></td><td>Variable</td><td>❌ Broken</td><td>Once used in WEP and SSL. Statistical biases make it insecure.</td></tr>
+          <tr><td><strong>Blowfish / Twofish</strong></td><td>Up to 448-bit</td><td>⚠️ Niche</td><td>Blowfish used in bcrypt for password hashing. Twofish was AES finalist.</td></tr>
+          <tr><td><strong>ChaCha20</strong></td><td>256-bit</td><td>✅ Modern</td><td>Used in TLS 1.3, favored for mobile devices (faster than AES without hardware support).</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>Block vs Stream Ciphers</h4>
+      <ul>
+        <li><strong>Block Ciphers</strong> – Encrypt data in fixed-size chunks (e.g., 128-bit blocks for AES). Need a <em>mode of operation</em> (CBC, GCM, CTR) to handle data larger than one block.</li>
+        <li><strong>Stream Ciphers</strong> – Encrypt data one bit or byte at a time using a keystream. Faster for real-time applications (e.g., RC4, ChaCha20).</li>
+      </ul>
+
+      <h4>Advantages and Disadvantages</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead>
+        <tbody>
+          <tr><td>Extremely fast — ideal for bulk data encryption</td><td>Key distribution problem: how do you securely share the key with someone you've never met?</td></tr>
+          <tr><td>Simple to implement in hardware (AES-NI CPU instructions)</td><td>Scalability problem: N users need N×(N-1)/2 unique keys. 100 users = 4,950 keys.</td></tr>
+          <tr><td>Low computational overhead</td><td>No built-in authentication — you know the data is encrypted, but not by whom.</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span class="tip-text"><strong>Exam Tip:</strong> AES with a 256-bit key is the current gold standard. It's used in government (NSA Suite B), TLS/HTTPS, disk encryption (BitLocker, FileVault), and Wi-Fi (WPA2/WPA3). The key distribution problem is solved by using asymmetric encryption to exchange the symmetric key.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.1.3 Public Key Encryption -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-title-group">
+        <span class="topic-num">1.1.3</span>
+        <div class="topic-icon ic-purple">🗝️</div>
+        <h3>Public Key Encryption</h3>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="def-box"><strong>Definition:</strong> Public key encryption (asymmetric encryption) uses a mathematically linked pair of keys: a <strong>public key</strong> that anyone can see and use to encrypt data, and a <strong>private key</strong> that only the owner holds and uses to decrypt it. Because the two keys are different, there is no need to share a secret beforehand — solving the key distribution problem of symmetric encryption.</div>
+
+      <h4>How Encryption and Digital Signatures Work</h4>
+      <div class="formula">ENCRYPTION: Sender encrypts with Recipient's PUBLIC key → Only Recipient's PRIVATE key can decrypt<br><br>DIGITAL SIGNATURE: Sender signs with their own PRIVATE key → Anyone with Sender's PUBLIC key can verify</div>
+
+      <h4>Common Asymmetric Algorithms</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Algorithm</th><th>Key Sizes</th><th>Use Cases</th></tr></thead>
+        <tbody>
+          <tr><td><strong>RSA</strong></td><td>2048–4096-bit</td><td>Encryption, digital signatures, TLS key exchange</td></tr>
+          <tr><td><strong>DSA (Digital Signature Algorithm)</strong></td><td>1024–3072-bit</td><td>Digital signatures only (not encryption)</td></tr>
+          <tr><td><strong>ECDSA / ECC</strong></td><td>256–521-bit</td><td>Same security as RSA with much smaller keys. Used in mobile, IoT, TLS 1.3, Bitcoin</td></tr>
+          <tr><td><strong>Diffie-Hellman (DH / ECDH)</strong></td><td>Variable</td><td>Key exchange protocol — allows two parties to establish a shared secret over an insecure channel without transmitting the secret itself</td></tr>
+          <tr><td><strong>ElGamal</strong></td><td>Variable</td><td>Encryption and signatures; used in PGP/GPG</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>Public Key Infrastructure (PKI)</h4>
+      <p>PKI is the entire ecosystem of policies, procedures, hardware, software, and people needed to create, manage, distribute, and revoke digital certificates.</p>
+      <ul>
+        <li><strong>Certificate Authority (CA)</strong> – A trusted third party (e.g., DigiCert, Let's Encrypt) that issues and signs digital certificates, vouching for the identity of the certificate holder.</li>
+        <li><strong>Digital Certificate (X.509)</strong> – A digitally signed document that binds a public key to an entity (person, server, organization). Contains the subject's name, their public key, validity dates, and the CA's digital signature.</li>
+        <li><strong>Certificate Revocation List (CRL)</strong> – A list of certificates that have been revoked before their expiry date (e.g., because the private key was compromised).</li>
+        <li><strong>OCSP (Online Certificate Status Protocol)</strong> – A real-time alternative to CRLs for checking if a certificate is still valid.</li>
+      </ul>
+
+      <h4>Advantages vs Disadvantages</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead>
+        <tbody>
+          <tr><td>Eliminates the key distribution problem</td><td>Much slower than symmetric encryption (100–1000× slower)</td></tr>
+          <tr><td>Enables digital signatures → authentication + non-repudiation</td><td>Computationally intensive; not practical for large data volumes</td></tr>
+          <tr><td>Scales well: N users only need N key pairs total</td><td>Relies on trust in the CA — a compromised CA can issue fraudulent certificates</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span class="tip-text"><strong>Exam Tip:</strong> In the real world (HTTPS/TLS), asymmetric encryption is used only to negotiate and exchange a symmetric session key. All actual data is then encrypted with that symmetric key (hybrid encryption). This combines the security of asymmetric with the speed of symmetric.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.1.4 DNS -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-title-group">
+        <span class="topic-num">1.1.4</span>
+        <div class="topic-icon ic-blue">🌐</div>
+        <h3>The Domain Name System (DNS)</h3>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="def-box"><strong>Definition:</strong> DNS is the internet's distributed naming system — often called the "phone book of the internet." It translates human-readable domain names (e.g., <code>www.google.com</code>) into numerical IP addresses (e.g., <code>142.250.80.36</code>) that computers use to locate and communicate with each other. Without DNS, users would need to memorize IP addresses for every website.</div>
+
+      <h4>DNS Resolution Process (Step by Step)</h4>
+      <div class="steps">
+        <div class="step"><span class="step-num">1</span><span class="step-text">User types <code>www.example.com</code> in their browser. The OS first checks its <strong>local DNS cache</strong> and the <strong>hosts file</strong> — if a record exists, it's used immediately.</span></div>
+        <div class="step"><span class="step-num">2</span><span class="step-text">If no cached result, the query is sent to the <strong>Recursive Resolver</strong> (usually provided by the ISP or a public resolver like Google 8.8.8.8 or Cloudflare 1.1.1.1). This resolver does the heavy lifting on behalf of the user.</span></div>
+        <div class="step"><span class="step-num">3</span><span class="step-text">The resolver contacts a <strong>Root Name Server</strong> (there are 13 root server clusters worldwide). The root server doesn't know the answer but tells the resolver which <strong>Top-Level Domain (TLD) server</strong> to ask (e.g., the .com TLD server).</span></div>
+        <div class="step"><span class="step-num">4</span><span class="step-text">The resolver asks the <strong>TLD Name Server</strong> for <code>.com</code>. It responds with the address of the <strong>Authoritative Name Server</strong> for <code>example.com</code>.</span></div>
+        <div class="step"><span class="step-num">5</span><span class="step-text">The resolver queries the <strong>Authoritative Name Server</strong> — the definitive source of truth for that domain. It returns the actual IP address (the A record).</span></div>
+        <div class="step"><span class="step-num">6</span><span class="step-text">The resolver caches the result (for the duration of the record's <strong>TTL – Time to Live</strong>) and returns the IP to the user's browser, which then makes an HTTP/HTTPS connection to the server.</span></div>
+      </div>
+
+      <h4>Key DNS Record Types</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Record</th><th>Full Name</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A</strong></td><td>Address</td><td>Maps a domain name to an IPv4 address</td></tr>
+          <tr><td><strong>AAAA</strong></td><td>IPv6 Address</td><td>Maps a domain name to an IPv6 address</td></tr>
+          <tr><td><strong>MX</strong></td><td>Mail Exchange</td><td>Specifies the mail server(s) for a domain — used for email delivery</td></tr>
+          <tr><td><strong>CNAME</strong></td><td>Canonical Name</td><td>An alias for another domain (e.g., <code>www</code> → <code>example.com</code>)</td></tr>
+          <tr><td><strong>NS</strong></td><td>Name Server</td><td>Identifies the authoritative name servers for a domain</td></tr>
+          <tr><td><strong>TXT</strong></td><td>Text</td><td>Stores arbitrary text — used for SPF, DKIM, DMARC (email authentication) and domain ownership verification</td></tr>
+          <tr><td><strong>PTR</strong></td><td>Pointer</td><td>Reverse DNS lookup — maps an IP address back to a domain name</td></tr>
+          <tr><td><strong>SOA</strong></td><td>Start of Authority</td><td>Contains administrative information about the zone (primary NS, contact email, serial number)</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>DNS Security Threats</h4>
+      <div class="pill-row">
+        <span class="pill red">DNS Spoofing / Cache Poisoning</span>
+        <span class="pill red">DNS Hijacking</span>
+        <span class="pill red">DNS Amplification DDoS</span>
+        <span class="pill red">NXDOMAIN Flood</span>
+        <span class="pill red">Typosquatting</span>
+        <span class="pill red">DNS Tunneling</span>
+      </div>
+      <ul>
+        <li><strong>DNS Cache Poisoning</strong> – An attacker injects a forged DNS response into a resolver's cache, redirecting users to a malicious IP without them knowing. Classic attack exploited predictable transaction IDs.</li>
+        <li><strong>DNS Hijacking</strong> – Attacker modifies DNS settings on a device or router to reroute queries to a rogue server controlled by the attacker.</li>
+        <li><strong>DNS Amplification Attack</strong> – A DDoS technique: attackers send small DNS requests (spoofed to look like they come from the victim) to open resolvers; the large responses are sent to the victim, overwhelming their bandwidth.</li>
+        <li><strong>DNS Tunneling</strong> – Malware encodes data (C&C traffic, exfiltrated data) within DNS queries/responses to bypass firewalls that only block HTTP/S.</li>
+      </ul>
+
+      <h4>DNS Security Solutions</h4>
+      <ul>
+        <li><strong>DNSSEC</strong> – DNS Security Extensions. Digitally signs DNS records so resolvers can verify their authenticity. Prevents cache poisoning, but doesn't encrypt queries.</li>
+        <li><strong>DNS over HTTPS (DoH)</strong> – Encrypts DNS queries inside HTTPS traffic, hiding them from eavesdroppers and ISPs. Used in modern browsers.</li>
+        <li><strong>DNS over TLS (DoT)</strong> – Encrypts DNS using a dedicated TLS connection on port 853.</li>
+        <li><strong>DNS Sinkholing</strong> – Redirecting malicious DNS queries to a controlled server to block malware C&C communications.</li>
+      </ul>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span class="tip-text"><strong>Exam Tip:</strong> DNS uses <strong>UDP port 53</strong> for standard queries (fast, connectionless). It uses <strong>TCP port 53</strong> for zone transfers (replicating DNS data between servers) and when responses exceed 512 bytes.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.1.5 Firewalls -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-title-group">
+        <span class="topic-num">1.1.5</span>
+        <div class="topic-icon ic-amber">🛡️</div>
+        <h3>Firewalls</h3>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="def-box"><strong>Definition:</strong> A firewall is a network security system — either hardware, software, or both — that monitors and controls all incoming and outgoing network traffic based on a defined set of security rules. Think of it as a security checkpoint between trusted networks (e.g., your internal company network) and untrusted ones (e.g., the internet). Firewalls are one of the most fundamental and essential components of any network security architecture.</div>
+
+      <h4>Types of Firewalls (Ordered by Sophistication)</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Type</th><th>OSI Layer</th><th>How It Works</th><th>Limitations</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Packet Filtering</strong></td><td>Layer 3–4</td><td>Inspects individual packets' headers (source/dest IP, port, protocol). Makes allow/deny decisions on each packet independently.</td><td>Stateless — cannot detect whether a packet belongs to an established connection. Vulnerable to IP spoofing.</td></tr>
+          <tr><td><strong>Stateful Inspection</strong></td><td>Layer 3–4</td><td>Tracks the state of active network connections in a state table. Automatically allows return traffic for established sessions.</td><td>Cannot inspect application-layer content. Doesn't understand what's inside the packets.</td></tr>
+          <tr><td><strong>Application Layer / Proxy Firewall</strong></td><td>Layer 7</td><td>Acts as an intermediary — terminates and re-establishes connections. Inspects actual application content (HTTP requests, SQL commands, etc.).</td><td>Slower due to deep inspection overhead. Application-specific — needs a proxy per protocol.</td></tr>
+          <tr><td><strong>Circuit-Level Gateway</strong></td><td>Layer 5</td><td>Monitors TCP handshakes and session establishment to validate that sessions are legitimate. Doesn't inspect content.</td><td>Once session is approved, all traffic passes without further inspection.</td></tr>
+          <tr><td><strong>Next-Generation Firewall (NGFW)</strong></td><td>Layer 3–7</td><td>Combines stateful inspection + Deep Packet Inspection (DPI) + integrated IPS + application awareness + user identity + TLS inspection.</td><td>Higher cost and complexity. May require SSL inspection certificates to be deployed to endpoints.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>Firewall Rule Concepts</h4>
+      <ul>
+        <li><strong>Allow / Whitelist rules</strong> – Explicitly permit matching traffic. Best practice: only allow what is known and necessary.</li>
+        <li><strong>Deny / Blacklist rules</strong> – Explicitly block matching traffic. Less secure as a primary strategy because you must know what to block.</li>
+        <li><strong>Implicit Deny (Default Deny)</strong> – Any traffic that doesn't match an explicit allow rule is automatically blocked. This is the gold-standard approach: "deny everything, permit by exception."</li>
+        <li><strong>Rule Order</strong> – Firewall rules are processed top-to-bottom. The first matching rule is applied and processing stops. Misplacing rules can accidentally allow or block unintended traffic.</li>
+      </ul>
+
+      <h4>Common Network Architectures</h4>
+      <ul>
+        <li><strong>DMZ (Demilitarized Zone)</strong> – A subnet that sits between the internet and the internal network. Public-facing servers (web, email, DNS) are placed in the DMZ. Even if a DMZ server is compromised, the attacker still faces the internal firewall. This limits damage.</li>
+        <li><strong>Dual-Homed Host</strong> – A server with two network interfaces on different networks, acting as a gateway. IP forwarding must be disabled so it doesn't automatically route traffic.</li>
+        <li><strong>Screened Subnet</strong> – A subnet protected by firewalls on both sides (internet-facing and internal-facing), creating the DMZ.</li>
+      </ul>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span class="tip-text"><strong>Exam Tip:</strong> Stateful inspection firewalls are significantly more secure than simple packet filtering because they track the context of connections, not just individual packets. A packet-filtering firewall cannot block a packet that looks legitimate in isolation but is actually part of a malicious sequence.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.1.6 Virtualization -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-title-group">
+        <span class="topic-num">1.1.6</span>
+        <div class="topic-icon ic-green">💻</div>
+        <h3>Virtualization</h3>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="def-box"><strong>Definition:</strong> Virtualization is the use of software — called a <strong>hypervisor</strong> — to create virtual representations of physical computing resources. Multiple virtual machines (VMs) can run simultaneously on a single physical server, each believing it has its own dedicated hardware. This dramatically improves resource utilization, reduces costs, and provides flexibility for IT operations and security.</div>
+
+      <h4>Key Components</h4>
+      <ul>
+        <li><strong>Hypervisor (Virtual Machine Monitor)</strong> – The software layer that creates and manages VMs. It abstracts physical hardware and presents virtual hardware to each VM. The hypervisor controls which resources each VM can access.</li>
+        <li><strong>Virtual Machine (VM / Guest)</strong> – A self-contained software environment that behaves like a complete computer, with its own virtual CPU, memory, storage, and network card. Each VM runs its own OS.</li>
+        <li><strong>Host Machine</strong> – The physical server on which the hypervisor and VMs run.</li>
+        <li><strong>Virtual Network</strong> – Hypervisors create virtual switches and NICs so VMs can communicate with each other and with external networks without needing physical cables.</li>
+        <li><strong>Snapshot</strong> – A point-in-time saved state of a VM. Can be rolled back instantly — invaluable for testing security patches or recovering from incidents.</li>
+      </ul>
+
+      <h4>Type 1 vs Type 2 Hypervisors</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Aspect</th><th>Type 1 (Bare-Metal)</th><th>Type 2 (Hosted)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Runs on</strong></td><td>Directly on hardware — no host OS underneath</td><td>On top of a conventional host OS (Windows, macOS, Linux)</td></tr>
+          <tr><td><strong>Performance</strong></td><td>High — direct hardware access, minimal overhead</td><td>Lower — must go through host OS for hardware access</td></tr>
+          <tr><td><strong>Security</strong></td><td>More secure — smaller attack surface, no host OS vulnerabilities</td><td>Less secure — host OS vulnerabilities can affect all VMs</td></tr>
+          <tr><td><strong>Use Case</strong></td><td>Enterprise data centers, cloud infrastructure, production servers</td><td>Developer workstations, testing labs, education</td></tr>
+          <tr><td><strong>Examples</strong></td><td>VMware ESXi, Microsoft Hyper-V, Xen, KVM</td><td>VMware Workstation, Oracle VirtualBox, Parallels</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>Security Benefits</h4>
+      <ul>
+        <li><strong>Isolation</strong> – Each VM is sandboxed from others. If one VM is infected by malware, it cannot directly spread to other VMs on the same host (without a VM escape vulnerability).</li>
+        <li><strong>Snapshots for Recovery</strong> – Instant rollback after a security incident or failed patch.</li>
+        <li><strong>Malware Analysis</strong> – Security researchers use VMs to safely detonate and study malware in controlled environments.</li>
+        <li><strong>Network Segmentation</strong> – Virtual networks can isolate traffic between different VM groups without physical infrastructure changes.</li>
+      </ul>
+
+      <h4>Security Risks</h4>
+      <ul>
+        <li><strong>VM Escape</strong> – A critical exploit where malware in a guest VM breaks out of the VM boundary and directly accesses the hypervisor or host. Considered one of the most dangerous virtualization vulnerabilities.</li>
+        <li><strong>Hypervisor Attack</strong> – If an attacker compromises the hypervisor, they gain control over every VM running on that host. This is sometimes called a "blue pill" attack.</li>
+        <li><strong>VM Sprawl</strong> – The uncontrolled proliferation of unmanaged VMs that are forgotten, unpatched, and unsecured — expanding the attack surface.</li>
+        <li><strong>Side-Channel Attacks</strong> – VMs sharing the same physical CPU may leak information through timing differences in shared CPU caches (e.g., Spectre, Meltdown).</li>
+      </ul>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span class="tip-text"><strong>Exam Tip:</strong> Type 1 hypervisors are preferred in enterprise and cloud environments because they run directly on hardware, eliminating the host OS as an attack vector. AWS, Azure, and GCP all use Type 1 hypervisors.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.1.7 RFID -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-title-group">
+        <span class="topic-num">1.1.7</span>
+        <div class="topic-icon ic-amber">📡</div>
+        <h3>Radio-Frequency Identification (RFID)</h3>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="def-box"><strong>Definition:</strong> RFID is a wireless technology that uses radio waves to automatically identify and track objects, animals, or people. An RFID reader emits electromagnetic energy that powers passive RFID tags (which have no battery) and communicates with them. RFID is used everywhere from warehouse inventory and supply chain management to hotel keycards, library books, animal microchips, and contactless payment cards.</div>
+
+      <h4>System Components</h4>
+      <ul>
+        <li><strong>RFID Tag</strong> – A tiny device attached to an object. It contains a microchip (stores a unique identifier and sometimes additional data) and an antenna (receives power and transmits data). Tags can be passive (no battery), active (battery-powered), or semi-passive.</li>
+        <li><strong>RFID Reader / Interrogator</strong> – Emits radio waves to power passive tags and reads their data. Can be handheld or fixed (e.g., at store exits or warehouse doors).</li>
+        <li><strong>Backend Database / Middleware</strong> – Processes the tag IDs received from readers and looks them up in a database to retrieve meaningful information (what product, what location, etc.).</li>
+      </ul>
+
+      <h4>Tag Types Compared</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Type</th><th>Power</th><th>Range</th><th>Lifespan</th><th>Cost</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Passive</strong></td><td>Harvested from reader's RF signal — no battery</td><td>Up to ~10 meters (UHF)</td><td>Virtually unlimited</td><td>Very low (cents)</td><td>Retail tags, library books, access cards</td></tr>
+          <tr><td><strong>Active</strong></td><td>Onboard battery powers transmission</td><td>Up to ~100 meters</td><td>Battery life (2–7 years)</td><td>Higher ($10–$100)</td><td>Vehicle tracking, asset tracking in large facilities</td></tr>
+          <tr><td><strong>Semi-Passive</strong></td><td>Battery for chip, but reader-powered for comms</td><td>Medium range</td><td>Battery-limited</td><td>Moderate</td><td>Cold chain temperature monitoring</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>RFID Frequency Bands</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Band</th><th>Frequency</th><th>Typical Range</th><th>Applications</th></tr></thead>
+        <tbody>
+          <tr><td><strong>LF (Low Frequency)</strong></td><td>125–134 kHz</td><td>~10 cm</td><td>Animal microchips, older access control cards, car immobilizers</td></tr>
+          <tr><td><strong>HF (High Frequency)</strong></td><td>13.56 MHz</td><td>~10–30 cm</td><td>NFC payments, smart cards, passports, library books, transit cards</td></tr>
+          <tr><td><strong>UHF (Ultra High Frequency)</strong></td><td>860–960 MHz</td><td>1–10 meters</td><td>Retail inventory, supply chain, toll systems, warehouse management</td></tr>
+          <tr><td><strong>Microwave</strong></td><td>2.4–5.8 GHz</td><td>Up to 100 m (active)</td><td>Long-range vehicle identification, active asset tracking</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>Security Threats and Countermeasures</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Threat</th><th>Description</th><th>Countermeasure</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Eavesdropping</strong></td><td>Intercepting RF communications between tag and reader using a covert antenna</td><td>Encrypt communications; reduce transmission power</td></tr>
+          <tr><td><strong>Cloning / Spoofing</strong></td><td>Copying a legitimate tag's ID and creating a counterfeit tag that impersonates it</td><td>Use cryptographic authentication; challenge-response protocols</td></tr>
+          <tr><td><strong>Replay Attack</strong></td><td>Capturing a valid RFID transmission and replaying it later to gain unauthorized access</td><td>Use rolling codes or timestamps in authentication</td></tr>
+          <tr><td><strong>Unauthorized Scanning</strong></td><td>Reading RFID tags without the owner's knowledge (e.g., scanning a contactless credit card in public)</td><td>RFID-blocking wallets and sleeves (Faraday shielding)</td></tr>
+          <tr><td><strong>Denial of Service (Jamming)</strong></td><td>Flooding RFID frequency with noise to prevent legitimate tags from being read</td><td>Frequency hopping; physical security of reader locations</td></tr>
+          <tr><td><strong>RFID Viruses / Malware</strong></td><td>Malicious data injected into a tag that exploits vulnerabilities in the backend database when read</td><td>Sanitize all data from tags; never trust tag data without validation</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span class="tip-text"><strong>Exam Tip:</strong> NFC (Near Field Communication) is a subset of HF RFID operating at 13.56 MHz with a maximum range of approximately 20 cm. It's used in contactless payments (Apple Pay, Google Pay), hotel key cards, and subway passes. The short range itself provides some physical security.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- 1.2 WINDOWS ---- -->
+  <div class="section-header">
+    <span class="section-num">1.2</span>
+    <h2 style="font-size:17px;color:#94a3b8">Microsoft Windows Security Principles</h2>
+  </div>
+
+  <!-- 1.2.1 Windows Tokens -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-title-group">
+        <span class="topic-num">1.2.1</span>
+        <div class="topic-icon ic-blue">🪙</div>
+        <h3>Windows Tokens</h3>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="def-box"><strong>Definition:</strong> A Windows <strong>security access token</strong> is a data object that Windows creates for every user who logs on. It acts like a digital identity card — it's attached to every process and thread the user creates and tells the operating system who the user is, what groups they belong to, and what privileges they have. Every access control decision Windows makes (can this process open this file? Can this user change this registry key?) is evaluated against the token.</div>
+
+      <h4>What an Access Token Contains</h4>
+      <ul>
+        <li><strong>User SID (Security Identifier)</strong> – A unique, immutable identifier for the user account. Windows uses SIDs internally — usernames are just a human-friendly display name for the SID.</li>
+        <li><strong>Group SIDs</strong> – The SIDs of all security groups the user belongs to (e.g., Administrators, Users, Domain Users). These determine what resources the user can access by group membership.</li>
+        <li><strong>Privileges</strong> – Special system-level capabilities granted to the user or group (e.g., <code>SeShutdownPrivilege</code> to shut down the computer, <code>SeDebugPrivilege</code> to debug any process, <code>SeTakeOwnershipPrivilege</code> to take ownership of files). These are separate from and more powerful than normal file permissions.</li>
+        <li><strong>Logon Session ID</strong> – Identifies the login session the token belongs to.</li>
+        <li><strong>Token Type</strong> – Whether this is a Primary or Impersonation token (see below).</li>
+        <li><strong>Integrity Level</strong> – Windows Vista+ uses mandatory integrity levels (Low, Medium, High, System) to further restrict access beyond SID-based checks.</li>
+      </ul>
+
+      <h4>Token Types</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Type</th><th>Description</th><th>Assigned To</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Primary Token</strong></td><td>The main security context for a process. Created at logon. Every process has exactly one primary token that defines its security identity.</td><td>Processes</td></tr>
+          <tr><td><strong>Impersonation Token</strong></td><td>Allows a thread within a process to temporarily adopt a different security identity (typically a client's identity in a server application) to perform operations on their behalf.</td><td>Threads</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>Impersonation Levels (Low to High Trust)</h4>
+      <ul>
+        <li><strong>Anonymous</strong> – The server cannot identify or impersonate the client at all.</li>
+        <li><strong>Identification</strong> – The server can identify (get the SID of) the client but cannot impersonate them to access resources.</li>
+        <li><strong>Impersonation</strong> – The server can fully impersonate the client to access local resources as if it were the client.</li>
+        <li><strong>Delegation</strong> – The server can impersonate the client across the network — the impersonation follows the thread to remote systems. This is required for network-based operations on the client's behalf (e.g., Kerberos constrained delegation).</li>
+      </ul>
+
+      <h4>Security Attacks Involving Tokens</h4>
+      <ul>
+        <li><strong>Token Theft (Pass-the-Token)</strong> – An attacker with local admin rights duplicates a token from a high-privilege process (e.g., a SYSTEM process) and injects it into their own process to escalate privileges. Tools like Mimikatz and Incognito automate this.</li>
+        <li><strong>Token Impersonation Abuse</strong> – Malware running in a low-privilege context exploits impersonation APIs (<code>ImpersonateLoggedOnUser</code>, <code>DuplicateToken</code>) with a stolen token to temporarily operate with elevated privileges.</li>
+        <li><strong>LSASS Attacks</strong> – The Local Security Authority Subsystem Service (<code>lsass.exe</code>) manages all authentication and token generation. Attackers frequently target LSASS to dump password hashes and tokens (Mimikatz's <code>sekurlsa::logonpasswords</code>).</li>
+      </ul>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span class="tip-text"><strong>Exam Tip:</strong> UAC (User Account Control) works by creating two tokens at login for administrators: a filtered standard-user token (used by default) and a full administrator token (only used when explicitly elevated). This is why right-clicking and choosing "Run as Administrator" is necessary for certain tasks.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.2.2 Windows Messaging -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-title-group">
+        <span class="topic-num">1.2.2</span>
+        <div class="topic-icon ic-purple">💬</div>
+        <h3>Windows Messaging</h3>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="def-box"><strong>Definition:</strong> The Windows Messaging System is the core inter-process communication mechanism for the Windows GUI. All graphical events — mouse clicks, keystrokes, window resizing, menu selections, timer ticks — are communicated as <strong>messages</strong> sent between windows (UI elements) and the operating system. Every GUI-based application runs a message loop that continuously retrieves and responds to these messages.</div>
+
+      <h4>Core Concepts</h4>
+      <ul>
+        <li><strong>Message</strong> – A 32-bit integer constant that identifies the type of event (e.g., <code>WM_LBUTTONDOWN</code> = left mouse button pressed, <code>WM_KEYDOWN</code> = key pressed, <code>WM_CLOSE</code> = window close requested). Messages also carry two parameters (<code>wParam</code> and <code>lParam</code>) with additional event data.</li>
+        <li><strong>Message Queue</strong> – Each thread that creates windows has a dedicated message queue. Windows places incoming messages into this queue.</li>
+        <li><strong>Message Loop (Pump)</strong> – The core loop of a Windows GUI application: it repeatedly calls <code>GetMessage()</code> to retrieve a message from the queue, then calls <code>DispatchMessage()</code> to route it to the appropriate window procedure (<em>WndProc</em>).</li>
+        <li><strong>Window Procedure (WndProc)</strong> – A callback function in the application that receives and handles messages for a specific window.</li>
+      </ul>
+
+      <h4>Posted vs Sent Messages</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Type</th><th>API Call</th><th>Behaviour</th><th>Use Case</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Posted</strong></td><td><code>PostMessage()</code></td><td>Added to the target thread's message queue; processed asynchronously when the message loop gets to it. Returns immediately.</td><td>Notifying another thread of an event without needing a result</td></tr>
+          <tr><td><strong>Sent</strong></td><td><code>SendMessage()</code></td><td>Delivered directly to the window procedure without going through the queue. Caller blocks until the window procedure returns.</td><td>When you need an immediate response or return value from the target window</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>Security Threats</h4>
+      <ul>
+        <li><strong>Shatter Attacks</strong> – A class of privilege escalation attacks exploiting Windows messaging. Before Vista, a low-privilege process could send messages (including <code>WM_TIMER</code> with a callback address) to a window running as SYSTEM — causing the system-level process to execute the attacker's code. This was a significant Windows vulnerability class.</li>
+        <li><strong>Message Spoofing</strong> – A process sends crafted messages to another application to manipulate it — simulating user actions like button clicks, form submissions, or keyboard input.</li>
+        <li><strong>Keyloggers via Hooks</strong> – <code>SetWindowsHookEx(WH_KEYBOARD_LL, ...)</code> installs a global hook that intercepts all keystrokes system-wide before they reach their target application. Used legitimately by some software but heavily abused by keylogger malware.</li>
+      </ul>
+
+      <h4>Security Defences</h4>
+      <ul>
+        <li><strong>UIPI (User Interface Privilege Isolation)</strong> – Introduced in Windows Vista. Prevents processes at lower integrity levels from sending messages to windows at higher integrity levels. A Medium-integrity process cannot send messages to a High-integrity (elevated) window. This directly mitigates shatter attacks.</li>
+        <li>The <code>ChangeWindowMessageFilter()</code> API can selectively relax UIPI restrictions for specific messages on specific windows.</li>
+      </ul>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span class="tip-text"><strong>Exam Tip:</strong> UIPI was the primary fix for shatter attacks, introduced in Windows Vista alongside UAC and mandatory integrity levels. Lower-integrity processes simply cannot send messages upward in the integrity hierarchy.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.2.3 Windows Program Execution -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-title-group">
+        <span class="topic-num">1.2.3</span>
+        <div class="topic-icon ic-red">⚙️</div>
+        <h3>Windows Program Execution</h3>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="def-box"><strong>Definition:</strong> When a user or application launches a program in Windows, the operating system performs a complex, multi-stage sequence involving the <strong>Windows loader</strong>, memory management, security checks, and dependency resolution before a single line of the program's code is executed. Understanding this pipeline reveals both its security safeguards and the attack opportunities that adversaries exploit.</div>
+
+      <h4>Program Execution Flow</h4>
+      <div class="steps">
+        <div class="step"><span class="step-num">1</span><span class="step-text">An API call (typically <code>CreateProcess()</code>) initiates execution. Windows first checks whether the user has the rights to execute the file and performs any UAC elevation prompts if needed.</span></div>
+        <div class="step"><span class="step-num">2</span><span class="step-text">The Windows <strong>loader</strong> maps the executable (PE format — Portable Executable) and its dependencies from disk into the process's virtual address space.</span></div>
+        <div class="step"><span class="step-num">3</span><span class="step-text">If <strong>ASLR</strong> is enabled, the loader randomizes the base addresses of the executable, stack, heap, and DLLs — making it harder for exploits to predict where to jump to in memory.</span></div>
+        <div class="step"><span class="step-num">4</span><span class="step-text"><strong>DLL loading</strong> occurs: the loader resolves and maps all required Dynamic-Link Libraries into memory, initializing them. The search order for DLLs can be abused (DLL hijacking).</span></div>
+        <div class="step"><span class="step-num">5</span><span class="step-text">A <strong>primary access token</strong> is assigned to the new process, defining its security context for all subsequent resource access checks.</span></div>
+        <div class="step"><span class="step-num">6</span><span class="step-text">Execution begins at the program's entry point. <strong>DEP</strong> is enforced by the CPU — any attempt to execute code from memory regions marked as data (e.g., the stack) is blocked.</span></div>
+      </div>
+
+      <h4>Key Security Mechanisms</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Mechanism</th><th>What It Does</th><th>What It Prevents</th></tr></thead>
+        <tbody>
+          <tr><td><strong>UAC (User Account Control)</strong></td><td>Prompts the user to approve elevation of privileges before running code with admin rights</td><td>Prevents programs from silently gaining administrative access without user consent</td></tr>
+          <tr><td><strong>DEP (Data Execution Prevention)</strong></td><td>Marks memory regions as either executable or data — never both. Enforced by the CPU's NX/XD bit.</td><td>Classic stack/heap buffer overflow shellcode injection (code is injected into data memory and then jumped to)</td></tr>
+          <tr><td><strong>ASLR (Address Space Layout Randomization)</strong></td><td>Randomizes the load addresses of the executable, stack, heap, and DLLs every time a process starts</td><td>Return-oriented programming (ROP) and exploit chains that depend on knowing fixed memory addresses</td></tr>
+          <tr><td><strong>SafeSEH / SEHOP</strong></td><td>Validates exception handler chain before dispatching exceptions</td><td>SEH (Structured Exception Handler) overwrite exploits that redirect execution via the exception chain</td></tr>
+          <tr><td><strong>Control Flow Guard (CFG)</strong></td><td>Validates indirect function calls at runtime against a whitelist of valid call targets compiled into the binary</td><td>Control flow hijacking attacks where attackers redirect execution through valid code gadgets</td></tr>
+          <tr><td><strong>Code Signing / SmartScreen</strong></td><td>Verifies that executables have a valid digital signature from a trusted CA; warns or blocks unsigned code</td><td>Running tampered or unrecognized executables</td></tr>
+          <tr><td><strong>AppLocker / Windows Defender Application Control</strong></td><td>Enforces a whitelist of allowed applications, scripts, and DLLs based on publisher, path, or file hash</td><td>Unauthorized programs, user-installed malware, script-based attacks</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>Common Execution-Based Attack Techniques</h4>
+      <ul>
+        <li><strong>DLL Hijacking</strong> – Windows searches a defined list of directories for DLLs in a specific order. An attacker places a malicious DLL with the same name as a legitimate one in a directory that Windows searches first (often the application's own directory), causing the application to load the attacker's DLL instead.</li>
+        <li><strong>Process Injection</strong> – Malicious code is injected into a running legitimate process (e.g., <code>explorer.exe</code> or <code>svchost.exe</code>) to execute under its security context and evade detection. Techniques include DLL injection, process hollowing, and APC injection.</li>
+        <li><strong>Living off the Land (LotL)</strong> – Attackers use built-in Windows tools and trusted binaries (LOLBins) — such as PowerShell, WMI, <code>mshta.exe</code>, <code>certutil.exe</code>, or <code>regsvr32.exe</code> — to execute malicious code without dropping suspicious executables, bypassing application whitelisting.</li>
+        <li><strong>UAC Bypass</strong> – Techniques that exploit trusted, auto-elevating Windows programs to execute code with admin rights without triggering a UAC prompt (e.g., abusing <code>fodhelper.exe</code> or event viewer).</li>
+      </ul>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span class="tip-text"><strong>Exam Tip:</strong> ASLR and DEP must both be enabled for maximum protection against memory exploitation. DEP alone can be bypassed using ROP (Return-Oriented Programming), which chains together existing executable code snippets. ASLR makes the addresses of those code snippets unpredictable, breaking ROP chains.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.2.4 Windows Firewall -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-title-group">
+        <span class="topic-num">1.2.4</span>
+        <div class="topic-icon ic-amber">🔥</div>
+        <h3>The Windows Firewall</h3>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="def-box"><strong>Definition:</strong> Windows Defender Firewall (formerly Windows Firewall) is a <strong>host-based stateful firewall</strong> built into every version of Windows since XP SP2. Unlike network firewalls that protect an entire network, a host-based firewall operates on a single computer and filters traffic specifically for that machine. It provides a critical last line of defence even when the device is inside a corporate network — especially important as laptops travel between trusted and untrusted networks.</div>
+
+      <h4>Three Network Location Profiles</h4>
+      <p>Windows automatically selects a profile based on the network the device is connected to. Each profile has its own independent set of rules:</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Profile</th><th>When Applied</th><th>Default Behaviour</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Domain</strong></td><td>When Windows detects a connection to a corporate Active Directory domain</td><td>Typically more permissive — IT manages rules via Group Policy for corporate apps and services</td></tr>
+          <tr><td><strong>Private</strong></td><td>When a user manually marks a network as private (home, trusted)</td><td>Moderately permissive — allows file/printer sharing within the trusted network</td></tr>
+          <tr><td><strong>Public</strong></td><td>Any unrecognized or untrusted network (airports, hotels, coffee shops)</td><td>Most restrictive — blocks nearly all inbound connections, enables maximum protection</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>Three Rule Categories</h4>
+      <ul>
+        <li><strong>Inbound Rules</strong> – Control connections initiated from the network toward this computer. Example: allow RDP (port 3389) from the corporate network only, or block all SMB traffic from the public internet.</li>
+        <li><strong>Outbound Rules</strong> – Control connections this computer initiates to other systems. By default, most outbound connections are allowed, but rules can restrict which applications can communicate outbound and to where.</li>
+        <li><strong>Connection Security Rules</strong> – Configure <strong>IPsec</strong> policies for authenticated and/or encrypted connections between specific computers. Used for establishing VPN-like security between machines without a VPN appliance.</li>
+      </ul>
+
+      <h4>Rule Properties You Can Configure</h4>
+      <ul>
+        <li>Protocol (TCP, UDP, ICMPv4, ICMPv6)</li>
+        <li>Local and remote port numbers</li>
+        <li>Local and remote IP addresses or address ranges</li>
+        <li>Specific executable program (path) — only allow traffic from/to a named application</li>
+        <li>Windows service name — restrict to a specific service</li>
+        <li>User account or group — only allow traffic for specific authenticated users</li>
+        <li>Network interface (e.g., only allow on wired Ethernet, not Wi-Fi)</li>
+      </ul>
+
+      <h4>Administration Methods</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Method</th><th>Access</th><th>Best For</th></tr></thead>
+        <tbody>
+          <tr><td>Windows Security app</td><td>Settings → Privacy & Security → Windows Security → Firewall</td><td>Basic enable/disable per profile</td></tr>
+          <tr><td><strong>WF.msc (Advanced Security GUI)</strong></td><td>Run → <code>wf.msc</code></td><td>Creating and managing detailed rules</td></tr>
+          <tr><td>Group Policy (GPO)</td><td>GPMC → Computer Configuration → Windows Settings → Security Settings</td><td>Enterprise-wide rule deployment</td></tr>
+          <tr><td>PowerShell (<code>NetSecurity</code> module)</td><td><code>Get-NetFirewallRule</code>, <code>New-NetFirewallRule</code></td><td>Scripted, automated rule management</td></tr>
+          <tr><td>Netsh (legacy)</td><td><code>netsh advfirewall</code></td><td>Older scripts and compatibility</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span class="tip-text"><strong>Exam Tip:</strong> The Windows Firewall is profile-aware and automatically switches profiles when network context changes. A laptop might use the Domain profile at the office and automatically switch to Public profile at a coffee shop — this is a critical security feature. Always ensure the Public profile has the most restrictive settings.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== SECTION 2 ============================== -->
+<div id="s2" style="display:none">
+  <div class="section-header">
+    <span class="section-num">SECTION 2</span>
+    <h2>Information Security</h2>
+  </div>
+
+  <!-- 2.1 Introduction -->
+  <div class="topic open">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-title-group">
+        <span class="topic-num">2.1</span>
+        <div class="topic-icon ic-cyan">📖</div>
+        <h3>Introduction to Information Security</h3>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="def-box"><strong>Definition:</strong> Information Security (InfoSec) is the discipline of protecting information and the systems that store, process, and transmit it from unauthorized access, use, disclosure, disruption, modification, or destruction — regardless of whether that information is stored digitally, on paper, or in someone's head. It encompasses technology, people, and processes working together.</div>
+
+      <h4>The CIA Triad — The Three Core Principles</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Principle</th><th>Definition</th><th>Failure Example</th><th>Controls</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Confidentiality</strong></td><td>Information is accessible only to those who are authorized to access it</td><td>A hacker reads a private medical database without authorization</td><td>Encryption, access controls, data classification, need-to-know principle</td></tr>
+          <tr><td><strong>Integrity</strong></td><td>Information is accurate, complete, and has not been altered by unauthorized parties</td><td>An attacker modifies a financial transaction record changing the recipient account number</td><td>Hash functions, digital signatures, checksums, version control, audit logs</td></tr>
+          <tr><td><strong>Availability</strong></td><td>Information and systems are accessible to authorized users when they need them</td><td>A DDoS attack takes down an online banking website, preventing customers from accessing accounts</td><td>Redundancy, backups, DDoS protection, failover systems, disaster recovery</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>Extended Security Properties</h4>
+      <ul>
+        <li><strong>Authentication</strong> – The process of verifying that someone or something is who they claim to be. Achieved through passwords, biometrics, smart cards, or multi-factor authentication (MFA).</li>
+        <li><strong>Authorization</strong> – After authentication, determining what actions the authenticated entity is permitted to perform. Implemented through access control models (DAC, MAC, RBAC, ABAC).</li>
+        <li><strong>Non-repudiation</strong> – Ensuring that a party cannot deny having performed an action. Achieved through digital signatures and comprehensive audit logs. Critical in legal and financial contexts.</li>
+        <li><strong>Accountability</strong> – Tracking and attributing actions to specific users through audit trails. Enables forensic investigation after incidents.</li>
+        <li><strong>Privacy</strong> – Ensuring personal data is collected, processed, and stored in compliance with relevant regulations (GDPR, HIPAA, CCPA).</li>
+      </ul>
+
+      <h4>Fundamental InfoSec Terminology</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Asset</strong></td><td>Anything of value that must be protected — data, hardware, software, intellectual property, personnel, or reputation</td></tr>
+          <tr><td><strong>Threat</strong></td><td>Any potential event or action that could cause harm to an asset. Threats can be natural, human-intentional, human-accidental, or technical.</td></tr>
+          <tr><td><strong>Vulnerability</strong></td><td>A weakness or flaw in a system, process, or control that could be exploited by a threat. No vulnerability = no attack surface for that threat.</td></tr>
+          <tr><td><strong>Exploit</strong></td><td>A specific technique, code, or method used to take advantage of a vulnerability</td></tr>
+          <tr><td><strong>Risk</strong></td><td>The potential for loss or damage when a threat exploits a vulnerability. Risk = Likelihood × Impact.</td></tr>
+          <tr><td><strong>Control / Safeguard / Countermeasure</strong></td><td>Any measure implemented to reduce risk — by reducing the likelihood of an attack, limiting its impact, or both</td></tr>
+          <tr><td><strong>Residual Risk</strong></td><td>The remaining risk that exists after controls have been applied. No system can achieve zero risk.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- 2.2 Security Threat Supply -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-title-group">
+        <span class="topic-num">2.2</span>
+        <div class="topic-icon ic-red">⚠️</div>
+        <h3>Security Threat Supply</h3>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="def-box"><strong>Definition:</strong> The "threat supply" refers to the full landscape of threat sources — who is attacking, what tools and techniques they use, and what their motivations are. Understanding this landscape is critical for building defences that are proportionate, targeted, and effective. You cannot defend effectively against threats you don't understand.</div>
+
+      <h4>Categories of Threats</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Category</th><th>Examples</th><th>Nature</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Natural / Environmental</strong></td><td>Floods, fires, earthquakes, power surges, hurricanes</td><td>Non-intentional; unpredictable; mitigated through physical security, geographic redundancy, disaster recovery</td></tr>
+          <tr><td><strong>Human – Unintentional</strong></td><td>Accidental data deletion, misconfigured servers, clicking phishing links, weak passwords</td><td>The largest cause of security incidents. Mitigated through training, process controls, and least privilege</td></tr>
+          <tr><td><strong>Human – Intentional (External)</strong></td><td>Hackers, cybercriminals, nation-states, hacktivists</td><td>Deliberate, targeted; requires technical and procedural countermeasures</td></tr>
+          <tr><td><strong>Human – Intentional (Internal)</strong></td><td>Disgruntled employees, insider trading, data theft by departing staff</td><td>Often the most damaging because insiders have legitimate access. Mitigated by least privilege, monitoring, separation of duties</td></tr>
+          <tr><td><strong>Technical</strong></td><td>Hardware failure, software bugs, zero-day vulnerabilities, compatibility issues</td><td>Occur independently of human action; mitigated through redundancy, patching, quality assurance</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>Threat Actor Profiles</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Actor</th><th>Motivation</th><th>Sophistication</th><th>Typical Targets</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Script Kiddies</strong></td><td>Fun, notoriety, curiosity</td><td>Low — use pre-built tools without understanding them</td><td>Opportunistic; any unpatched system</td></tr>
+          <tr><td><strong>Hacktivists</strong></td><td>Political/ideological causes (e.g., Anonymous)</td><td>Medium — capable of DDoS, defacement, data leaks</td><td>Government, corporations with opposing values</td></tr>
+          <tr><td><strong>Cybercriminals</strong></td><td>Financial gain</td><td>Medium to High — often organized crime groups</td><td>Banking, e-commerce, healthcare for ransomware</td></tr>
+          <tr><td><strong>Insider Threats</strong></td><td>Financial gain, revenge, coercion, ideology</td><td>Varies — have legitimate access which greatly amplifies impact</td><td>Employer's sensitive data, intellectual property</td></tr>
+          <tr><td><strong>Nation-State / APT Groups</strong></td><td>Espionage, sabotage, influence operations, economic advantage</td><td>Very High — enormous resources, custom malware, zero-days</td><td>Government, critical infrastructure, defence, tech</td></tr>
+          <tr><td><strong>Competitors (Corporate Espionage)</strong></td><td>Stealing trade secrets, R&D, customer data</td><td>Varies — may hire APT groups</td><td>High-value intellectual property</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>Common Attack Types</h4>
+      <ul>
+        <li><strong>Phishing</strong> – Mass deceptive emails impersonating legitimate organizations to trick recipients into revealing credentials, clicking malicious links, or opening malware attachments. Spear phishing is targeted at specific individuals. Whaling targets executives.</li>
+        <li><strong>Malware</strong> – Malicious software including: <em>viruses</em> (self-replicate by infecting files), <em>worms</em> (self-propagate across networks without user action), <em>ransomware</em> (encrypts files and demands payment), <em>spyware</em> (covertly collects information), <em>trojans</em> (disguised as legitimate software), <em>rootkits</em> (hide attacker presence at OS/kernel level), <em>botnets</em> (networks of infected machines controlled remotely).</li>
+        <li><strong>Social Engineering</strong> – Psychologically manipulating people into performing actions or divulging confidential information. Techniques: pretexting (fabricating a scenario), baiting (leaving infected USB drives), vishing (voice phishing), tailgating (physically following someone through a secure door).</li>
+        <li><strong>Man-in-the-Middle (MitM)</strong> – Intercepting and potentially altering communications between two parties who believe they are communicating directly with each other. Includes ARP spoofing (on local networks) and SSL stripping (downgrading HTTPS to HTTP).</li>
+        <li><strong>SQL Injection (SQLi)</strong> – Inserting malicious SQL code into application input fields that are not properly sanitized, causing the backend database to execute the attacker's queries — potentially extracting, modifying, or deleting all database data.</li>
+        <li><strong>Denial of Service (DoS / DDoS)</strong> – Overwhelming a system with traffic or requests until it can no longer serve legitimate users. Distributed DoS uses thousands of compromised machines (botnet) to amplify the attack volume.</li>
+        <li><strong>Zero-Day Exploit</strong> – An attack that exploits a vulnerability that is unknown to the vendor and therefore has no patch available. Extremely valuable and often used by nation-state actors.</li>
+      </ul>
+
+      <h4>The Cyber Kill Chain (Lockheed Martin Framework)</h4>
+      <div class="steps">
+        <div class="step"><span class="step-num">1</span><span class="step-text"><strong>Reconnaissance</strong> – Attacker gathers information about the target: OSINT (open-source intelligence), scanning, social media research, identifying employees and technology.</span></div>
+        <div class="step"><span class="step-num">2</span><span class="step-text"><strong>Weaponization</strong> – Creating the attack payload: crafting a malicious document, exploit code, or tool. Combining an exploit with a remote access trojan (RAT) into a deliverable weapon.</span></div>
+        <div class="step"><span class="step-num">3</span><span class="step-text"><strong>Delivery</strong> – Transmitting the weapon to the target: via phishing email, watering hole attack, USB drop, compromised website, or supply chain attack.</span></div>
+        <div class="step"><span class="step-num">4</span><span class="step-text"><strong>Exploitation</strong> – Triggering the vulnerability: the victim opens the document or the exploit fires. Code execution begins on the target system.</span></div>
+        <div class="step"><span class="step-num">5</span><span class="step-text"><strong>Installation</strong> – Installing a persistent backdoor (RAT, rootkit, implant) to maintain access even after reboots or initial remediation attempts.</span></div>
+        <div class="step"><span class="step-num">6</span><span class="step-text"><strong>Command & Control (C2)</strong> – The compromised system "calls home" to the attacker's C2 server, establishing a covert communication channel for remote control.</span></div>
+        <div class="step"><span class="step-num">7</span><span class="step-text"><strong>Actions on Objectives</strong> – The attacker achieves their goal: data exfiltration, ransomware deployment, lateral movement to other systems, espionage, or sabotage.</span></div>
+      </div>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span class="tip-text"><strong>Exam Tip:</strong> The Kill Chain is valuable because it shows that defenders have MULTIPLE opportunities to detect and interrupt an attack. Stopping an attack at Delivery (e.g., email filtering) is far cheaper than responding after Actions on Objectives (e.g., after a data breach).</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.3 Information Assurance -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-title-group">
+        <span class="topic-num">2.3</span>
+        <div class="topic-icon ic-green">🏛️</div>
+        <h3>Information Assurance</h3>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="def-box"><strong>Definition:</strong> Information Assurance (IA) is a broader discipline than information security. While InfoSec focuses primarily on technical controls to protect data, IA takes a holistic approach — ensuring that information systems are <strong>protected, trustworthy, and available</strong> even under adversarial conditions. IA integrates technical, operational, and policy measures, and is especially critical in government, military, and national security contexts where continuity of operations is paramount.</div>
+
+      <h4>IA vs Information Security</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Dimension</th><th>Information Security</th><th>Information Assurance</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Focus</strong></td><td>Protecting data and systems from attacks</td><td>Ensuring protected, reliable, mission-critical systems under all conditions</td></tr>
+          <tr><td><strong>Scope</strong></td><td>Primarily technical controls</td><td>Technical + operational + policy + legal + human factors</td></tr>
+          <tr><td><strong>Orientation</strong></td><td>Mostly reactive (detect and respond)</td><td>Proactive assurance + reactive recovery</td></tr>
+          <tr><td><strong>Context</strong></td><td>Commercial and enterprise</td><td>Often government, defence, and national security</td></tr>
+          <tr><td><strong>Outcome</strong></td><td>Security of specific assets</td><td>Assurance of mission accomplishment despite threats</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>The Five Pillars of Information Assurance (DoD Model)</h4>
+      <ul>
+        <li><strong>Confidentiality</strong> – Information is protected from unauthorized disclosure. Only those with a legitimate need and appropriate clearance can access it.</li>
+        <li><strong>Integrity</strong> – Information is protected from unauthorized modification or destruction. All changes are authorized, accurate, and traceable.</li>
+        <li><strong>Availability</strong> – Systems and information are accessible to authorized users when needed. This includes maintaining operations during attacks, failures, and disasters.</li>
+        <li><strong>Authentication</strong> – All users, systems, and data origins are verified before trust is granted. Multi-factor and certificate-based authentication are common IA mechanisms.</li>
+        <li><strong>Non-repudiation</strong> – Parties cannot deny performing actions they have taken. Achieved through digital signatures, timestamps, and audit trails. Critical for accountability in sensitive transactions.</li>
+      </ul>
+
+      <h4>IA Control Types</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Control Type</th><th>Description</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Technical Controls</strong></td><td>Technology-based mechanisms that enforce security policies automatically</td><td>Firewalls, encryption, IDS/IPS, access control lists, multi-factor authentication, endpoint detection</td></tr>
+          <tr><td><strong>Administrative / Management Controls</strong></td><td>Policies, procedures, and guidelines that govern security behaviour</td><td>Acceptable use policies, security awareness training, incident response plans, background checks, change management</td></tr>
+          <tr><td><strong>Physical Controls</strong></td><td>Tangible barriers and mechanisms that protect physical access to systems</td><td>Locks, biometric entry, CCTV cameras, security guards, mantraps, cable locks, clean desk policies</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>Key IA Frameworks and Standards</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Framework</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><strong>NIST SP 800-53</strong></td><td>Comprehensive catalogue of security and privacy controls for U.S. federal information systems. The de facto standard for U.S. government IA.</td></tr>
+          <tr><td><strong>NIST Risk Management Framework (RMF)</strong></td><td>A six-step process for integrating security into the system development life cycle: Categorize → Select → Implement → Assess → Authorize → Monitor.</td></tr>
+          <tr><td><strong>ISO/IEC 27001</strong></td><td>International standard for establishing, implementing, and maintaining an Information Security Management System (ISMS). Certifiable by third-party auditors.</td></tr>
+          <tr><td><strong>COBIT (Control Objectives for IT)</strong></td><td>IT governance framework from ISACA that aligns IT goals with business objectives. Widely used in audits.</td></tr>
+          <tr><td><strong>FISMA</strong></td><td>Federal Information Security Modernization Act — requires all U.S. federal agencies to implement IA programs and report annually to Congress.</td></tr>
+          <tr><td><strong>Common Criteria (ISO/IEC 15408)</strong></td><td>International standard for evaluating and certifying the security properties of IT products. Produces Evaluation Assurance Levels (EAL1–EAL7).</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span class="tip-text"><strong>Exam Tip:</strong> IA is not just about preventing attacks — it's also about ensuring that operations can continue DESPITE attacks. Think of IA as "security + resilience." A system can have good IA even if it gets attacked, as long as it detects, responds, and recovers appropriately.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.4 Quantitative Risk Analysis -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-title-group">
+        <span class="topic-num">2.4</span>
+        <div class="topic-icon ic-amber">📊</div>
+        <h3>Quantitative Risk Analysis Techniques and Tools</h3>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="def-box"><strong>Definition:</strong> Quantitative risk analysis assigns objective <strong>numerical values</strong> (typically dollar amounts) to assets, threats, and risks. This allows organizations to calculate the expected financial impact of security incidents, compare the cost of security controls against the cost of the risks they mitigate, and make evidence-based investment decisions. It answers the critical question: "How much should we spend on this security control?"</div>
+
+      <h4>Quantitative vs Qualitative Risk Analysis</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Aspect</th><th>Quantitative</th><th>Qualitative</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Method</strong></td><td>Mathematical formulas using numbers and statistics</td><td>Expert judgment, experience, and subjective ratings</td></tr>
+          <tr><td><strong>Output</strong></td><td>Dollar amounts, probabilities, percentages</td><td>Ratings: High / Medium / Low, or 1–5 scales</td></tr>
+          <tr><td><strong>Objectivity</strong></td><td>High — results are verifiable and comparable</td><td>Lower — depends on the experts' experience and bias</td></tr>
+          <tr><td><strong>Data Required</strong></td><td>Historical incident data, actuarial tables, asset valuations</td><td>Minimal — expert opinion suffices</td></tr>
+          <tr><td><strong>Best Used For</strong></td><td>Budget justification, cost-benefit analysis of controls</td><td>Initial risk assessments, when data is unavailable</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>Key Quantitative Risk Formulas</h4>
+      <div class="formula">Asset Value (AV) = The monetary value of the asset to the organization</div>
+      <div class="formula">Exposure Factor (EF) = The percentage of the asset's value that would be lost if the threat occurs (expressed as a decimal: 30% = 0.30)</div>
+      <div class="formula">Single Loss Expectancy (SLE) = AV × EF<br>→ The expected monetary loss from ONE occurrence of the threat</div>
+      <div class="formula">Annual Rate of Occurrence (ARO) = The estimated frequency of the threat per year<br>(Once every 2 years = 0.5, Once per year = 1.0, Twice per year = 2.0)</div>
+      <div class="formula">Annual Loss Expectancy (ALE) = SLE × ARO = AV × EF × ARO<br>→ The expected monetary loss PER YEAR from this threat</div>
+      <div class="formula">Safeguard Value = ALE (before control) − ALE (after control) − Annual Cost of Safeguard<br>→ Positive value means the safeguard is worth implementing</div>
+
+      <h4>Worked Example</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Asset: Database server</td><td>AV = $500,000</td></tr>
+          <tr><td>Threat: Ransomware attack encrypts all data</td><td>EF = 40% (40% of server value lost, including recovery costs, downtime)</td></tr>
+          <tr><td>Single Loss Expectancy</td><td>SLE = $500,000 × 0.40 = <strong>$200,000</strong></td></tr>
+          <tr><td>Historical frequency of ransomware hitting similar orgs</td><td>ARO = 0.25 (once every 4 years)</td></tr>
+          <tr><td>Annual Loss Expectancy</td><td>ALE = $200,000 × 0.25 = <strong>$50,000/year</strong></td></tr>
+          <tr><td>Proposed control: EDR + Backup solution annual cost</td><td><strong>$15,000/year</strong></td></tr>
+          <tr><td>ALE after implementing control (ARO drops to 0.05)</td><td>ALE = $200,000 × 0.05 = $10,000/year</td></tr>
+          <tr><td>Safeguard value (is it worth it?)</td><td>$50,000 − $10,000 − $15,000 = <strong>+$25,000/year</strong> → YES, implement it!</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>Risk Response Strategies</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Strategy</th><th>Description</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Avoid</strong></td><td>Eliminate the risky activity entirely so the threat has no target</td><td>Stop storing credit card numbers after purchase; use tokenization instead</td></tr>
+          <tr><td><strong>Transfer</strong></td><td>Shift the financial impact of the risk to a third party</td><td>Purchasing cyber liability insurance; outsourcing a risky process</td></tr>
+          <tr><td><strong>Mitigate (Reduce)</strong></td><td>Implement controls to reduce the likelihood or impact of the risk to an acceptable level</td><td>Installing a firewall, encrypting data, implementing MFA</td></tr>
+          <tr><td><strong>Accept</strong></td><td>Acknowledge the risk and consciously decide to live with it — typically for low-value risks where control cost exceeds the ALE</td><td>Accepting the risk of a minor website defacement on a low-traffic informational page</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>Risk Analysis Tools and Frameworks</h4>
+      <ul>
+        <li><strong>FAIR (Factor Analysis of Information Risk)</strong> – A quantitative framework that models risk in financial terms, breaking it down into frequency of loss events and magnitude of loss.</li>
+        <li><strong>NIST Risk Management Framework (RMF)</strong> – A structured six-step process for managing security risks in federal and enterprise systems.</li>
+        <li><strong>OCTAVE (Operationally Critical Threat, Asset, and Vulnerability Evaluation)</strong> – A qualitative risk assessment framework developed by Carnegie Mellon's CERT.</li>
+        <li><strong>Threat Modeling Tools</strong> – Microsoft STRIDE (for identifying threat types: Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege), PASTA, LINDDUN.</li>
+        <li><strong>Vulnerability Scanners</strong> – Nessus, OpenVAS, Qualys — used to identify technical vulnerabilities that feed into risk assessments.</li>
+        <li><strong>GRC Platforms</strong> – Governance, Risk, and Compliance platforms (RSA Archer, MetricStream, ServiceNow GRC) automate risk tracking, control testing, and reporting.</li>
+      </ul>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span class="tip-text"><strong>Exam Tip:</strong> Memorize: <strong>ALE = AV × EF × ARO</strong>. If the annual cost of a safeguard is less than the difference between ALE before and ALE after the safeguard, it is economically justified to implement. This is the fundamental cost-benefit logic of security investment.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.5 IT Auditing -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-title-group">
+        <span class="topic-num">2.5</span>
+        <div class="topic-icon ic-purple">📋</div>
+        <h3>Introduction to IT Auditing and Reporting Techniques</h3>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="def-box"><strong>Definition:</strong> IT auditing is the independent, objective examination of an organization's information technology infrastructure, policies, operations, and controls to determine whether they adequately protect assets, maintain data integrity, support organizational goals, and comply with applicable laws and regulations. Unlike a security assessment (which finds vulnerabilities), an audit provides an authoritative, evidence-based opinion on the effectiveness of the entire control environment.</div>
+
+      <h4>Types of IT Audits</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Audit Type</th><th>Scope</th><th>What It Evaluates</th></tr></thead>
+        <tbody>
+          <tr><td><strong>General Controls Audit</strong></td><td>IT infrastructure-wide</td><td>IT governance, access management, change management, backup/recovery, data centre security</td></tr>
+          <tr><td><strong>Application Controls Audit</strong></td><td>Specific business applications</td><td>Input validation, processing accuracy, output integrity, access controls within the application</td></tr>
+          <tr><td><strong>Network Security Audit</strong></td><td>Network infrastructure</td><td>Firewall rules, network segmentation, traffic monitoring, wireless security, VPN configurations</td></tr>
+          <tr><td><strong>Compliance Audit</strong></td><td>Regulatory requirements</td><td>Adherence to GDPR, HIPAA, PCI-DSS, SOX, ISO 27001, or other applicable standards and regulations</td></tr>
+          <tr><td><strong>Penetration Test (Ethical Hacking)</strong></td><td>Technical exploitability</td><td>Simulates real attacker techniques to identify and demonstrate exploitable vulnerabilities. Provides a "hacker's eye view" of the environment.</td></tr>
+          <tr><td><strong>Forensic Audit</strong></td><td>Incident investigation</td><td>Investigates past security incidents, fraud, or policy violations. Produces court-admissible evidence.</td></tr>
+          <tr><td><strong>Third-Party / Vendor Audit</strong></td><td>Supply chain and partners</td><td>Evaluates the security practices of vendors, cloud providers, or partners who access organizational data</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>The IT Audit Process (Five Phases)</h4>
+      <div class="steps">
+        <div class="step"><span class="step-num">1</span><span class="step-text"><strong>Planning</strong> – Define the audit's scope, objectives, methodology, and timeline. Identify the systems and controls to be reviewed. Understand the organization's risk environment, applicable regulations, and previous audit findings. Issue an audit charter or engagement letter.</span></div>
+        <div class="step"><span class="step-num">2</span><span class="step-text"><strong>Fieldwork / Evidence Gathering</strong> – The core of the audit. Collect evidence through: interviews with staff, observation of processes, inspection of documents and logs, re-performance of controls, and configuration reviews. All evidence must be sufficient, reliable, and relevant.</span></div>
+        <div class="step"><span class="step-num">3</span><span class="step-text"><strong>Analysis and Evaluation</strong> – Compare the evidence collected against the expected standards, policies, regulations, or best practices. Identify control gaps, weaknesses, and non-conformities. Assess their severity and business impact.</span></div>
+        <div class="step"><span class="step-num">4</span><span class="step-text"><strong>Reporting</strong> – Document findings in a formal audit report. Include: an executive summary, detailed findings with evidence, risk ratings, and actionable recommendations. The draft report is shared with management for a response before finalization.</span></div>
+        <div class="step"><span class="step-num">5</span><span class="step-text"><strong>Follow-Up</strong> – Verify that management has implemented the agreed remediation actions. Unresolved high-risk findings may be escalated to the board or regulators. Findings may be tracked in a risk register.</span></div>
+      </div>
+
+      <h4>Types of Audit Evidence</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Evidence Type</th><th>Description</th><th>Reliability</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Observation</strong></td><td>Auditor directly watches a process or control being performed (e.g., watching how a backup is executed)</td><td>High — real-time, first-hand</td></tr>
+          <tr><td><strong>Inspection / Documentation Review</strong></td><td>Examining documents, configurations, policies, logs, and records</td><td>Moderate to High — depends on document integrity</td></tr>
+          <tr><td><strong>Interviews</strong></td><td>Questioning personnel about processes, responsibilities, and controls</td><td>Moderate — subject to bias and misremembering; must be corroborated</td></tr>
+          <tr><td><strong>Re-performance</strong></td><td>Auditor independently executes a control themselves to verify it produces the expected result</td><td>Very High — direct verification</td></tr>
+          <tr><td><strong>Analytical Procedures</strong></td><td>Comparing data trends, ratios, or patterns to detect anomalies (e.g., spike in failed logins, unusual data transfer volumes)</td><td>Moderate — indicates where to look deeper</td></tr>
+          <tr><td><strong>Confirmation</strong></td><td>Obtaining written confirmation from a third party (e.g., confirming account balances with a bank)</td><td>High — independent external source</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>Audit Reporting Components</h4>
+      <ul>
+        <li><strong>Executive Summary</strong> – A concise, non-technical overview of the audit's scope, major findings, and overall risk opinion for senior leadership and the board. Typically 1–2 pages.</li>
+        <li><strong>Scope and Methodology</strong> – Precisely describes what was and was not covered, and how evidence was collected, so readers can understand the boundaries and limitations of the audit.</li>
+        <li><strong>Findings Section</strong> – Each finding includes: a description of the issue, the evidence gathered, the risk/impact if unaddressed, a reference to the relevant standard or policy violated, and a specific, actionable recommendation for remediation.</li>
+        <li><strong>Risk Ratings</strong> – Each finding is rated by severity (Critical / High / Medium / Low / Informational) to help management prioritize remediation efforts.</li>
+        <li><strong>Management Response</strong> – Management's formal response to each finding: whether they accept, reject, or mitigate; their planned remediation action; and a target completion date. This is a critical accountability mechanism.</li>
+        <li><strong>Risk Register</strong> – A living document tracking all identified risks, their current status, assigned owner, and remediation progress over time.</li>
+        <li><strong>Remediation Roadmap</strong> – A prioritized, time-bound action plan for addressing audit findings, typically ranked by risk severity.</li>
+      </ul>
+
+      <h4>Key Audit Standards and Frameworks</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Standard</th><th>Issuing Body</th><th>Scope</th></tr></thead>
+        <tbody>
+          <tr><td><strong>ISACA COBIT</strong></td><td>ISACA</td><td>IT governance and management framework; most widely used audit baseline</td></tr>
+          <tr><td><strong>ISO/IEC 27001</strong></td><td>ISO</td><td>ISMS certification standard; basis for security audits in many industries</td></tr>
+          <tr><td><strong>NIST SP 800-53A</strong></td><td>NIST</td><td>Assessment procedures specifically designed to evaluate NIST 800-53 controls</td></tr>
+          <tr><td><strong>SOC 2 (Type I & II)</strong></td><td>AICPA</td><td>Service organization controls audit covering Security, Availability, Confidentiality, Processing Integrity, and Privacy</td></tr>
+          <tr><td><strong>PCI-DSS</strong></td><td>PCI SSC</td><td>Mandatory standard for any organization storing, processing, or transmitting credit card data</td></tr>
+          <tr><td><strong>IIA Standards (IPPF)</strong></td><td>Institute of Internal Auditors</td><td>Professional standards governing how internal audits should be conducted</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span class="tip-text"><strong>Exam Tip:</strong> IT audits are distinct from penetration tests. A pen test asks "can we break in?" — it's technical and adversarial. An audit asks "are the controls adequate and properly designed?" — it's systemic and process-oriented. Both are complementary and serve different but important purposes.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== QUICK REFERENCE ============================== -->
+<div id="ref" style="display:none">
+  <div class="section-header">
+    <span class="section-num">REF</span>
+    <h2>Quick Reference Sheet</h2>
+  </div>
+
+  <h4 style="margin-top:0">Essential Formulas</h4>
+  <div class="formula">SLE = Asset Value (AV) × Exposure Factor (EF)</div>
+  <div class="formula">ALE = SLE × Annual Rate of Occurrence (ARO) = AV × EF × ARO</div>
+  <div class="formula">Safeguard Value = ALE_before − ALE_after − Annual Cost of Control</div>
+  <div class="formula">Risk = Threat × Vulnerability × Impact</div>
+
+  <h4>Ports and Protocols</h4>
+  <div class="ref-grid">
+    <div class="ref-card"><div class="label">DNS (queries)</div><div class="val">UDP Port 53</div></div>
+    <div class="ref-card"><div class="label">DNS (zone transfers)</div><div class="val">TCP Port 53</div></div>
+    <div class="ref-card"><div class="label">HTTPS</div><div class="val">TCP Port 443</div></div>
+    <div class="ref-card"><div class="label">HTTP</div><div class="val">TCP Port 80</div></div>
+    <div class="ref-card"><div class="label">RDP</div><div class="val">TCP Port 3389</div></div>
+    <div class="ref-card"><div class="label">SSH</div><div class="val">TCP Port 22</div></div>
+    <div class="ref-card"><div class="label">DNS over TLS (DoT)</div><div class="val">TCP Port 853</div></div>
+    <div class="ref-card"><div class="label">SMTP (email)</div><div class="val">TCP Port 25/587</div></div>
+  </div>
+
+  <h4>Encryption at a Glance</h4>
+  <div class="ref-grid">
+    <div class="ref-card"><div class="label">Current Symmetric Standard</div><div class="val">AES (128/192/256-bit)</div></div>
+    <div class="ref-card"><div class="label">Obsolete Symmetric</div><div class="val">DES (56-bit), RC4</div></div>
+    <div class="ref-card"><div class="label">Common Asymmetric</div><div class="val">RSA, ECC, Diffie-Hellman</div></div>
+    <div class="ref-card"><div class="label">Hash Functions</div><div class="val">SHA-256, SHA-3, MD5 (broken)</div></div>
+    <div class="ref-card"><div class="label">HTTPS Uses</div><div class="val">Hybrid (Asymmetric key exchange + Symmetric data)</div></div>
+    <div class="ref-card"><div class="label">NFC Frequency</div><div class="val">HF 13.56 MHz, ~20 cm range</div></div>
+  </div>
+
+  <h4>Windows Security Quick Facts</h4>
+  <div class="ref-grid">
+    <div class="ref-card"><div class="label">Type 1 Hypervisor (Bare-Metal)</div><div class="val">VMware ESXi, Hyper-V, Xen, KVM</div></div>
+    <div class="ref-card"><div class="label">Type 2 Hypervisor (Hosted)</div><div class="val">VirtualBox, VMware Workstation</div></div>
+    <div class="ref-card"><div class="label">LSASS Function</div><div class="val">Manages authentication & token generation</div></div>
+    <div class="ref-card"><div class="label">UIPI Introduced</div><div class="val">Windows Vista — blocks shatter attacks</div></div>
+    <div class="ref-card"><div class="label">DEP Prevents</div><div class="val">Code execution from data memory regions</div></div>
+    <div class="ref-card"><div class="label">ASLR Prevents</div><div class="val">Fixed-address exploits and ROP chains</div></div>
+    <div class="ref-card"><div class="label">Windows Firewall Profiles</div><div class="val">Domain / Private / Public</div></div>
+    <div class="ref-card"><div class="label">Token Types</div><div class="val">Primary (process) + Impersonation (thread)</div></div>
+  </div>
+
+  <h4>Top 12 Exam Tips</h4>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>#</th><th>Key Fact</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Hash functions are one-way — they cannot be decrypted. They verify integrity, not confidentiality.</td></tr>
+      <tr><td>2</td><td>AES (256-bit) is the current symmetric gold standard. DES (56-bit) is obsolete and broken.</td></tr>
+      <tr><td>3</td><td>HTTPS uses hybrid encryption: asymmetric to exchange a session key, then symmetric for all data.</td></tr>
+      <tr><td>4</td><td>DNS uses UDP port 53 for queries; TCP port 53 for zone transfers and large responses.</td></tr>
+      <tr><td>5</td><td>Stateful firewalls are more secure than packet-filtering because they track connection state, not just individual packets.</td></tr>
+      <tr><td>6</td><td>Type 1 hypervisors (bare-metal) are more secure than Type 2 — no host OS attack surface.</td></tr>
+      <tr><td>7</td><td>NFC is a subset of HF RFID operating at 13.56 MHz with ~20 cm range.</td></tr>
+      <tr><td>8</td><td>UIPI (Windows Vista+) prevents low-privilege processes from sending messages to higher-privilege windows — fixes shatter attacks.</td></tr>
+      <tr><td>9</td><td>ASLR + DEP together: DEP stops shellcode in data memory; ASLR makes fixed-address ROP chains unpredictable.</td></tr>
+      <tr><td>10</td><td>ALE formula: ALE = AV × EF × ARO. If safeguard cost < (ALE_before − ALE_after), implement the safeguard.</td></tr>
+      <tr><td>11</td><td>IA is broader than InfoSec — it adds operational, policy, and resilience dimensions beyond just technical controls.</td></tr>
+      <tr><td>12</td><td>IT audits evaluate whether controls are adequate; pen tests evaluate whether systems can be broken into. Both are necessary, complementary approaches.</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+</div><!-- end .container -->
+
+<footer>CYBERSECURITY STUDY GUIDE &nbsp;·&nbsp; SECTIONS 1 & 2 &nbsp;·&nbsp; ALL TOPICS COVERED</footer>
+
+<script>
+  function toggle(header) {
+    const topic = header.parentElement;
+    topic.classList.toggle('open');
+  }
+
+  function showSection(id, btn) {
+    ['s1','s2','ref'].forEach(s => {
+      document.getElementById(s).style.display = s === id ? 'block' : 'none';
+    });
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
